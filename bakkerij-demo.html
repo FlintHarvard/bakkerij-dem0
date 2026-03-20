@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bakkerij De Gouden Korst – Amsterdam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fdf6ec;
+      --warm: #f5e6cc;
+      --brown: #3b2314;
+      --rust: #c0521f;
+      --gold: #d4973a;
+      --light: #fffaf4;
+      --text: #2a1a0e;
+      --muted: #7a5c44;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(253, 246, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(59,35,20,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--brown);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span { color: var(--rust); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--rust); }
+
+    .nav-cta {
+      background: var(--rust);
+      color: white !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2rem;
+    }
+
+    .nav-cta:hover { background: var(--brown); color: white !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(212,151,58,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--warm);
+      border: 1px solid rgba(192,82,31,0.2);
+      color: var(--rust);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+      width: fit-content;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--rust);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      color: var(--brown);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease 0.1s both;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+
+    .btn-primary {
+      background: var(--rust);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(192,82,31,0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--brown);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(192,82,31,0.4);
+    }
+
+    .btn-secondary {
+      color: var(--brown);
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(59,35,20,0.2);
+      transition: all 0.25s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--rust);
+      color: var(--rust);
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem;
+      animation: fadeIn 1.2s ease 0.4s both;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .hero-img-main {
+      width: 100%;
+      border-radius: 2rem;
+      aspect-ratio: 4/5;
+      background: linear-gradient(145deg, #e8c99a, #c9945e, #8b5e3c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      box-shadow: 0 30px 80px rgba(59,35,20,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-img-main::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(59,35,20,0.3) 0%, transparent 50%);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -2rem;
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 10px 40px rgba(59,35,20,0.15);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-badge-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .hero-badge-text strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--rust);
+      font-weight: 700;
+    }
+
+    .hero-badge-text span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-float {
+      position: absolute;
+      top: 3rem;
+      right: -1rem;
+      background: var(--gold);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(212,151,58,0.4);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* STRIP */
+    .strip {
+      background: var(--brown);
+      color: rgba(255,255,255,0.7);
+      padding: 1rem 4rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .strip span { display: flex; align-items: center; gap: 0.5rem; }
+    .strip span::before { content: '✦'; color: var(--gold); }
+
+    /* SECTION SHARED */
+    section { padding: 6rem 6rem; }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--rust);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      color: var(--brown);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      background: var(--light);
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #f0d9b5, #c9945e);
+      border-radius: 1.5rem;
+      font-size: 10rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 60px rgba(59,35,20,0.15);
+    }
+
+    .about-card {
+      position: absolute;
+      bottom: 2rem;
+      right: -3rem;
+      background: var(--rust);
+      color: white;
+      padding: 1.5rem 2rem;
+      border-radius: 1.2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(192,82,31,0.35);
+    }
+
+    .about-card strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+    }
+
+    .about-card span { font-size: 0.85rem; opacity: 0.85; }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .feature-icon {
+      width: 40px; height: 40px;
+      background: var(--warm);
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* PRODUCTS */
+    .products {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .products-header { margin-bottom: 3.5rem; }
+    .products-header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 1rem auto 0;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px rgba(59,35,20,0.06);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(59,35,20,0.14);
+    }
+
+    .product-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .product-img.bread { background: linear-gradient(135deg, #f5deb3, #daa06d); }
+    .product-img.pastry { background: linear-gradient(135deg, #ffe4c4, #f4a460); }
+    .product-img.cake { background: linear-gradient(135deg, #ffd0a0, #e07b39); }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-info p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+
+    .product-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--rust);
+    }
+
+    .product-price span {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    /* OPENINGSTIJDEN */
+    .hours {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      background: var(--brown);
+      color: white;
+    }
+
+    .hours h2 { color: white; }
+    .hours .section-tag { color: var(--gold); }
+
+    .hours-list { margin-top: 2rem; }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.95rem;
+    }
+
+    .hours-row .day { color: rgba(255,255,255,0.65); }
+    .hours-row .time { color: white; font-weight: 500; }
+    .hours-row .time.closed { color: rgba(255,255,255,0.3); font-style: italic; }
+
+    .hours-map {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1.5rem;
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .hours-map .map-placeholder {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hours-map h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .hours-map p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .hours-map a {
+      display: inline-block;
+      margin-top: 1.5rem;
+      background: var(--gold);
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .hours-map a:hover { background: var(--rust); }
+
+    /* REVIEWS */
+    .reviews {
+      background: var(--light);
+      text-align: center;
+    }
+
+    .reviews-header { margin-bottom: 3.5rem; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: left;
+      box-shadow: 0 4px 20px rgba(59,35,20,0.05);
+      border: 1px solid rgba(59,35,20,0.05);
+    }
+
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+
+    .review-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .reviewer-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .reviewer-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--brown);
+    }
+
+    .reviewer-source {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--rust), #8b3a12);
+      text-align: center;
+      padding: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(212,151,58,0.2), transparent 70%);
+    }
+
+    .cta-section h2 {
+      color: white;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section p {
+      color: rgba(255,255,255,0.75);
+      font-size: 1.05rem;
+      margin: 1rem auto 2.5rem;
+      max-width: 480px;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--rust);
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+
+    .btn-outline-white {
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: white;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+    }
+
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); border-color: white; }
+
+    /* FOOTER */
+    footer {
+      background: var(--brown);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: white;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    footer p { font-size: 0.85rem; }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: white; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      nav ul { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 4rem 2rem 2rem; }
+      .hero-right { padding: 2rem; }
+      section { padding: 4rem 2rem; }
+      .about, .hours { grid-template-columns: 1fr; gap: 3rem; }
+      .about-card { right: 0; }
+      .products-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .strip { gap: 1.5rem; flex-wrap: wrap; padding: 1rem 2rem; }
+      .cta-section { padding: 4rem 2rem; }
+      footer { padding: 2rem; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">De Gouden <span>Korst</span></div>
+    <ul>
+      <li><a href="#over">Over ons</a></li>
+      <li><a href="#assortiment">Assortiment</a></li>
+      <li><a href="#openingstijden">Openingstijden</a></li>
+      <li><a href="#contact" class="nav-cta">Bestellen</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Ambachtelijke bakkerij · Amsterdam-West</div>
+      <h1>Elke dag<br><em>versgebakken</em><br>met passie</h1>
+      <p class="hero-sub">Ruim 25 jaar bakken wij ons brood op de oude manier — met eerlijke ingrediënten, geduld en vakmanschap. Proef het verschil.</p>
+      <div class="hero-buttons">
+        <a href="#assortiment" class="btn-primary">Bekijk ons aanbod</a>
+        <a href="#openingstijden" class="btn-secondary">Openingstijden</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <div class="hero-img-main">🍞</div>
+        <div class="hero-badge">
+          <div class="hero-badge-icon">⭐</div>
+          <div class="hero-badge-text">
+            <strong>4.9</strong>
+            <span>Google Reviews</span>
+          </div>
+        </div>
+        <div class="hero-float">🥐 Dagelijks verse croissants</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <span>100% Ambachtelijk</span>
+    <span>Dagelijks Vers</span>
+    <span>Lokale Ingrediënten</span>
+    <span>Bezorging Mogelijk</span>
+  </div>
+
+  <!-- OVER ONS -->
+  <section class="about" id="over">
+    <div class="about-visual">
+      <div class="about-img">👨‍🍳</div>
+      <div class="about-card">
+        <strong>1998</strong>
+        <span>Opgericht</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">Ons verhaal</div>
+      <h2>Bakken zoals het hoort</h2>
+      <p>Bakkerij De Gouden Korst is in 1998 opgericht door meester-bakker Jan Visser. Wat begon als een kleine buurtbakkerij in Amsterdam-West is uitgegroeid tot een begrip in de stad.</p>
+      <p>Wij geloven in eerlijk brood — geen E-nummers, geen shortcuts. Elke ochtend staan wij om 4 uur op om ervoor te zorgen dat u het allerlekkerste brood krijgt.</p>
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">🌾</div>
+          Biologische melen van Nederlandse bodem
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">⏰</div>
+          Lang gerezen deeg voor maximale smaak
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔥</div>
+          Gebakken in traditionele steenoven
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🏡</div>
+          Al 25 jaar uw buurtbakker
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASSORTIMENT -->
+  <section class="products" id="assortiment">
+    <div class="products-header">
+      <div class="section-tag">Wat wij bakken</div>
+      <h2>Ons assortiment</h2>
+      <p>Van ambachtelijk zuurdesem tot feestelijke taarten — wij bakken het allemaal met liefde en vakmanschap.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img bread">🍞</div>
+        <div class="product-info">
+          <h3>Brood & Desem</h3>
+          <p>Zuurdesembrood, meergranenbrood, roggebrood en meer. Dagelijks vers uit de oven.</p>
+          <div class="product-price">v.a. €3,50 <span>per brood</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img pastry">🥐</div>
+        <div class="product-info">
+          <h3>Banket & Gebak</h3>
+          <p>Croissants, broodjes, stroopwafels en seizoensgebonden specialiteiten van de bakker.</p>
+          <div class="product-price">v.a. €1,20 <span>per stuk</span></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img cake">🎂</div>
+        <div class="product-info">
+          <h3>Taarten op bestelling</h3>
+          <p>Verjaardagstaarten, bruidstaarten en andere feesttaarten — volledig naar wens gemaakt.</p>
+          <div class="product-price">v.a. €35,– <span>op bestelling</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPENINGSTIJDEN -->
+  <section class="hours" id="openingstijden">
+    <div>
+      <div class="section-tag">Kom langs</div>
+      <h2>Openingstijden</h2>
+      <div class="hours-list">
+        <div class="hours-row"><span class="day">Maandag</span><span class="time">07:00 – 18:00</span></div>
+        <div class="hours-row"><span class="day">Dinsdag</span><span class="time">07:00 – 18:00</span></div>
+        <div class="hours-row"><span class="day">Woensdag</span><span class="time">07:00 – 18:00</span></div>
+        <div class="hours-row"><span class="day">Donderdag</span><span class="time">07:00 – 18:00</span></div>
+        <div class="hours-row"><span class="day">Vrijdag</span><span class="time">07:00 – 18:30</span></div>
+        <div class="hours-row"><span class="day">Zaterdag</span><span class="time">07:00 – 17:00</span></div>
+        <div class="hours-row"><span class="day">Zondag</span><span class="time closed">Gesloten</span></div>
+      </div>
+    </div>
+    <div class="hours-map">
+      <div class="map-placeholder">📍</div>
+      <h3>Bakkerij De Gouden Korst</h3>
+      <p>Haarlemmerdijk 142<br>1013 JJ Amsterdam-West<br><br>Gratis parkeren voor de deur.<br>Ook te bereiken via tram 5.</p>
+      <a href="#">Routebeschrijving →</a>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews">
+    <div class="reviews-header">
+      <div class="section-tag">Wat klanten zeggen</div>
+      <h2>Beoordeeld met een 4.9 ⭐</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Het beste zuurdesembrood van Amsterdam. Ik kom hier al jaren en de kwaliteit is altijd top. Echt een aanrader voor iedereen die van goed brood houdt."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩</div>
+          <div>
+            <div class="reviewer-name">Marieke van den Berg</div>
+            <div class="reviewer-source">Google · 2 weken geleden</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"De croissants zijn heerlijk, beter dan veel dingen die ik in Parijs heb gegeten. Elke zaterdagochtend haal ik hier mijn ontbijt. Geweldig!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👨</div>
+          <div>
+            <div class="reviewer-name">Thomas de Groot</div>
+            <div class="reviewer-source">Google · 1 maand geleden</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Mijn verjaardagstaart was prachtig en ontzettend lekker. De bakker dacht echt met ons mee. Ik kom hier altijd terug voor speciale gelegenheden."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">👩</div>
+          <div>
+            <div class="reviewer-name">Sophie Jansen</div>
+            <div class="reviewer-source">Google · 3 weken geleden</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <h2>Zin in vers brood?</h2>
+    <p>Kom langs in onze winkel of bel ons om een taart op maat te bestellen. Wij helpen u graag.</p>
+    <div class="cta-buttons">
+      <a href="tel:0201234567" class="btn-white">📞 020 – 123 45 67</a>
+      <a href="mailto:info@goudenkors.nl" class="btn-outline-white">✉️ Stuur een bericht</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">De Gouden <span>Korst</span></div>
+    <p>© 2024 Bakkerij De Gouden Korst · Amsterdam</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Algemene voorwaarden</a>
+      <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+</body>
+</html>
